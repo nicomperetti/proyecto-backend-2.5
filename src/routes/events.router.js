@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { authMiddleware } from '../middlewares/auth.middleware.js';
+import { authorize } from '../middlewares/authorize.middleware.js';
+import * as c from '../controllers/events.controller.js';
+const router=Router();
+router.get('/',c.listPublished);
+router.post('/',authMiddleware,authorize('organizer','admin'),c.createEvent);
+router.put('/:id',authMiddleware,authorize('organizer','admin'),c.updateEvent);
+router.patch('/:id/cancel',authMiddleware,authorize('organizer','admin'),c.cancelEvent);
+export default router;
